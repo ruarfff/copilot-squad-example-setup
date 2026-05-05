@@ -3,23 +3,24 @@
 ![Ronnie Coleman Meme](./ronnie.jpg)
 
 There are two sections to this. In the first section, I discuss what Squad is, why it might be useful to learn, and
-share a few thoughts on agentic coding in general. If you just want to learn about Copilot Squad, feel free to
+share a few thoughts on agentic coding in general. The second section is a simple tutorial on getting started with squad with some setup I recommend. If you just want to learn about Copilot Squad, feel free to
 skip to that section.
 
 ## Squad and Agentic Coding
 
 Coding is solved, apparently. If you're a software engineer and you've been using coding agents for a while,
-you may be noticing you're working harder than ever despite the promise of coding agents.
+you may be noticing you're working harder than ever despite the promise of AI doing it all.
 
 The work has certainly changed. For most code changes, it's easier just to ask an agent to do it.
-In fact, we worry we're going too slowly if we're writing code by hand now.
+In fact, we worry we're going too slow if we're writing code by hand these days.
 
 Coding used to be an enjoyable thing. You would spend a lot of time making code clean. You wanted it to be good
 for future you to work with. You wanted others to think your code was good too. You spent much more time reading code than writing it.
 
-[Amdahl's law](https://en.wikipedia.org/wiki/Amdahl%27s_law) says "the overall performance improvement gained by optimizing a single part of a system is limited by the fraction of time that the improved part is actually used."
+[Amdahl's law](https://en.wikipedia.org/wiki/Amdahl%27s_law) says
+> "the overall performance improvement gained by optimizing a single part of a system is limited by the fraction of time that the improved part is actually used."
 
-So if we're only generating code with AI, we're not getting that much out of it, really. If you don't care about quality, it can feel
+So if we're only generating code with AI, we're only speeding up one part of the job. If you don't care about quality, it can feel
 like you've achieved massive productivity levels, but as soon as you need to actually care about what's produced, you hit problems.
 
 Agents don't care. They don't learn. They don't need code to look nice for future them.
@@ -38,39 +39,13 @@ So now we're not writing code so much. Reviewing all the code is pretty tough to
 ## Squad Tutorial
 
 I use Squad at work, not really on personal projects. We use Copilot at work, and Squad fits nicely with it. However, I don't want to make others on the team learn or
-adopt it yet. This section describes how I am using Squad and will hopefully have some useful lessons.
+adopt it yet. This section describes how I am using Squad and will hopefully have some useful lessons if you want to start playing around with it too.
 
 Squad [already has good docs](https://bradygaster.github.io/squad/docs/get-started/five-minute-start/), and I don't intend to repeat much of that here.
 
 You do need [Squad](https://github.com/bradygaster/squad) and [Copilot CLI](https://github.com/features/copilot/cli) installed to follow along.
 
-Rather than adding Squad to an existing repository, I suggest creating our own workspace to try it out first, like this example:
-
-```bash
-mkdir my-workspace && cd my-workspace
-git init
-squad init
-```
-
-This will create the Squad configuration in your workspace directory.
-
-You can launch Copilot with your Squad like so:
-
-```bash
-copilot --agent squad --yolo
-```
-
-When Copilot is running, you can add projects to the session with `/add-dir ../path/to/project`. Now the Squad can work on that project, or multiple projects at once, and there's no need to add Squad configuration to any of those projects.
-
-There are tradeoffs. Keeping Squad configurations in the code repo is convenient and gives you a history. If you usually work on one repo and the rest of your team wants to use Squad, it may make more sense just to set it up in that repo, but that kind of setup working at large companies seems rare in my experience.
-
-OK, so now you have your Squad. What can you do? How is it different from launching Copilot without a Squad?
-
-You have a set of named agents in your Squad. When you type into the chat, you're generally talking to an orchestrator agent. It will try to direct work for you.
-The nice thing about this pattern is that you can have multiple things running at once, and you don't have to do much to manage that. The orchestrator looks after a lot of
-the annoying bits of working with a multi-agent setup.
-
-It might help to just go through an example. Let's say we have a project that interacts with OpenAI's API. We decide to go with a FastAPI backend because we
+Squad is pretty simple to setup but it takes a bit of practice to see the benefits. It might help to go through an example. Let's say we have a project that interacts with OpenAI's API. We decide to go with a FastAPI backend because we
 want to use some Python libraries (just making reasons up here), and then we have a React UI because that's what everyone is doing.
 
 You can set up a basic React UI like this:
@@ -96,9 +71,10 @@ Initialized project `my-fastapi-app`
 
 ```
 
-You now have a basic setup, but of course feel free to use any existing set of projects. I am just using these examples to illustrate. And yes, I know I could just get an agent to do all this for me, and I will think you're exceedingly smart for pointing that out to me.
+You now have a basic setup, but of course feel free to use any existing set of projects. I am just using these examples to illustrate. And yes, I know I could just get an agent to do all this for me but one of my pet hates these days is people pointing that out as if I couldn't possibly have thought of that myself.
+If I hear "just get copilot/claude/whatever to do it" I die a little inside.
 
-If you only work on one repo, you could set Squad up in that. If you work in a monorepo, even better. Most likely though, you just want to try Squad out for a bit. I suggest creating a Squad repo to begin with.
+If you only work on one repo, you could set squad up in that. If you work in a monorepo, even better. Most likely though, you just want to try squad out for a bit without wrecking a repo with loads of markdown configs. I suggest creating a dedicated squad repo to begin with rather than adding to an existing repo or having to git ignore a load of config files. This make it easier to get started and it allows you to work across multiple repos more easily too.
 
 ```
 mkdir my-squad-workspace
